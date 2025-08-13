@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=width, initial-scale=1.0"/>
+  <title>Cash-E</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    const fiturToAsset = {
+      "A1": [
+        "Registration form API",
+        "User Session"
+        ],
+      "A2": [
+        "User Credentials", 
+        "User Database",
+        "User Data"
+        ],
+      "A3": [
+        "KYC Documents", 
+        "KYC Verification",
+        "System Access"
+        ],
+      "A4": [
+        "Amount Selection",
+        "Payment Method Selection",
+        "Payment Authorization",
+      ],
+      "A5": [
+        "Navigate to Check Balance",
+        "Request Balance",
+      ],
+      "A6": [
+        "Navigate to Cash Out",
+        "Enter Withdrawal Details",
+        "Authenticate Transaction",
+      ],
+      "A7": [
+        "QR Payment Module", 
+        "Balance Validation Logic",
+        "Purchasing API", 
+        "Purchase to Vendor API",
+        "Merchant Refund Request", 
+        "User Purchase History Module",
+        "Purchase Retry Mechanism"
+        ],
+      "A8": [
+        "QR Code Scanner (CashE App)", 
+        "QR Payment Log System",
+        "QR Scanner Module", 
+        "Network Dependency",
+        "Payment Session Handler",
+        "Currency Conversion Logic", 
+        "Settlement Processor",
+        "Mobile Device Access",
+        "Payment Location Spoofing"
+      ],
+      "A9": [
+        "User Data", 
+        "Transaction Data",
+        "User Wallet Balance", 
+        "Payment System",
+        "Transaction Data", 
+        "Wallet balance, business logic",
+        "User credentials and personal information", 
+        "CashE application codebase",
+      ],
+      "A10": [
+        "User identity, contact management system", 
+        "Payment processing system, transaction status",
+        "Calculation logic", 
+        "Transaction timelines,participant payment data",
+        "Payment request system",
+        "Billing recipient list", 
+        "Split Bill payment status",
+      ]
+    };
+
+    const assetToThreat = {
+      "Registration form API": ["Automated fake signups"],
+      "User Session": ["Session Hijacking"],
+
+
+      "User Credentials": ["Brute-force login attacks"],
+      "User Database": ["SQL Injection"],
+      "User Data": ["Phishing attacks"],
+
+
+      "KYC Documents": ["Data leakage"],
+      "KYC Verification": ["Spoofed identity"],
+      "System Access": ["Insider Threat"],
+
+
+      "Amount Selection": ["Lack of transaction limit checks"],
+      "Payment Method Selection": ["Insecure device security"],
+      "Payment Authorization": ["Non-compliance with OJK/AML/CFT standards Regulatory"],
+
+
+      "Navigate to Check Balance": ["Lack of input validation in navigation paths"],
+      "Request Balance": ["Missing or weak access token validation"],
+
+      
+      "Navigate to Cash Out": ["Unauthorized access to cash-out functions"],
+      "Enter Withdrawal Details": ["Insufficient validation of withdrawal amount"],
+      "Authenticate Transaction": ["Weak or bypassed authentication mechanisms"],
+      
+
+      "QR Payment Module": ["Unauthorized QR Payment"],
+      "Balance Validation Logic": ["Insufficient Balance Handling"],
+      "Purchasing API": ["API Injection"],
+      "Purchase to Vendor API": ["Purchase Delivery Failure"],
+      "Merchant Refund Request": ["Refund Abuse"],
+      "User Purchase History Module": ["Unauthorized Access to Purchase Logs"],
+      "Purchase Retry Mechanism": ["Duplicate Purchases on Retry"],
+      
+
+      "QR Code Scanner (CashE App)": ["QR Code Spoofing (Fake Merchant QR)"],
+      "QR Payment Log System": ["Exposure of Payment Data"],
+      "QR Scanner Module": ["QR Code with Hidden Malware URL"],
+      "Network Dependency": ["Payment Failure Due to Network Drop"],
+      "Payment Session Handler": ["Stale Session Reuse"],
+      "Currency Conversion Logic": ["Incorrect Amount Charged"],
+      "Settlement Processor": ["Unmatched Transaction Logs"],
+      "Mobile Device Access": ["Rooted Device Bypass"],
+      "Payment Location Spoofing": ["Fake Store or Location Spoofing"],
+
+
+      "User Data": ["Phishing)"],
+      "Transaction Data": ["Data Breach","Misuse of transaction data"],
+      "User Wallet Balance": ["Fraudulent transfer due to malware"],
+      "Payment System": ["Unauthorized transfer"],
+      "Wallet balance, business logic": ["Logic flaw in balance validation"],
+      "User credentials and personal information": ["Phishing attacks"],
+      "CashE application codebase": ["Application vulnerabilities"],
+
+
+      "User identity, contact management system": ["Fake account creation"],
+      "Payment processing system, transaction status": ["Inconsistent transaction state"],
+      "Calculation logic": ["Incorrect bill calculation"],
+      "Transaction timelines,participant payment data": ["Payment delays from participants"],
+      "Payment request system": ["Duplicate split bill request"],
+      "Billing recipient list": ["Inactive recipient account"],
+      "Split Bill payment status": ["User forgets to pay their share"]
+
+    };
+    
+    
+
+    function generateRiskId(fiturCode, assetName, threatName) {
+  const fiturNumber = parseInt(fiturCode.substring(1)); // "A10" → 10
+  const fiturChar = String.fromCharCode(64 + fiturNumber); // 65 = 'A'
+
+  const assets = fiturToAsset[fiturCode] || [];
+  const threats = assetToThreat[assetName] || [];
+
+  const assetIndex = assets.indexOf(assetName); // dimulai dari 0
+  const threatIndex = threats.indexOf(threatName); // dimulai dari 0
+
+  if (assetIndex >= 0 && threatIndex >= 0) {
+    const assetCode = assetIndex + 1; // dimulai dari 1
+    const threatCode = threatIndex + 1; // dimulai dari 1
+    return `${fiturChar}${assetCode}${threatCode}`; // contoh: A11, B21
+  }
+
+  return "-";
+}
+
+
+
+
+    function updateAssets() {
+  const fitur = document.getElementById("fiturA").value;
+  const assetSelect = document.getElementById("fiturB");
+  const threatSelect = document.getElementById("fiturC");
+
+  assetSelect.innerHTML = `<option value="">Pilih Asset</option>`;
+  threatSelect.innerHTML = `<option value="">Pilih Threat</option>`;
+  document.getElementById("riskIdDisplay").textContent = "-";
+  displayNoData();
+
+  if (fiturToAsset[fitur]) {
+    fiturToAsset[fitur].forEach(asset => {
+      assetSelect.innerHTML += `<option value="${asset}">${asset}</option>`;
+    });
+  }
+}
+
+
+function updateThreats() {
+  const asset = document.getElementById("fiturB").value;
+  const threatSelect = document.getElementById("fiturC");
+
+  threatSelect.innerHTML = `<option value="">Pilih Threat</option>`;
+
+  if (assetToThreat[asset]) {
+    assetToThreat[asset].forEach(threat => {
+      threatSelect.innerHTML += `<option value="${threat}">${threat}</option>`;
+    });
+  }
+
+  updateRiskData(); // update ID saat asset berubah
+}
+
+
+    function updateRiskData() {
+  const fitur = document.getElementById("fiturA").value;
+  const asset = document.getElementById("fiturB").value;
+  const threat = document.getElementById("fiturC").value;
+
+  if (!fitur || !asset || !threat) {
+    document.getElementById("riskIdDisplay").textContent = "-";
+    displayNoData();
+    return;
+  }
+
+  const id = generateRiskId(fitur, asset, threat);
+  console.log("Generated risk_id:", id);  
+  document.getElementById("riskIdDisplay").textContent = id;
+
+  fetch(`/Squareroot/risk_assessment.php?risk_id=${id}`)
+  .then(response => {
+    console.log("Fetch response:", response);
+    if (!response.ok) throw new Error("Network response was not ok");
+    return response.json();
+  })
+  .then(data => {
+    console.log("Fetched data:", data);
+    if (data.error) {
+      alert("Data tidak ditemukan untuk ID: " + id);
+      displayNoData();
+    } else {
+      document.getElementById("vulnerability").textContent = data.vulnerability;
+      document.getElementById("risk_type").textContent = data.risk_type;
+      document.getElementById("risk_source").textContent = data.risk_source;
+      document.getElementById("risk_description").textContent = data.risk_description;
+      document.getElementById("likelihood").textContent = data.likelihood;
+      document.getElementById("impact").textContent = data.impact;
+      document.getElementById("risk_score").textContent = data.risk_score;
+      document.getElementById("category").textContent = data.category;
+      document.getElementById("risk_acceptance").textContent = data.risk_acceptance;
+      document.getElementById("treatment_option").textContent = data.treatment_option;
+      document.getElementById("iso_27001_control").textContent = data.iso_27001_control;
+      document.getElementById("mitigation_plan").textContent = data.mitigation_plan;
+      document.getElementById("action_plan").textContent = data.action_plan;
+      document.getElementById("responsible_person").textContent = data.responsible_person;
+      document.getElementById("control_status").textContent = data.control_status;
+      document.getElementById("monitoring").textContent = data.monitoring;
+
+    }
+  })
+  .catch(error => {
+    console.error("Fetch error:", error);
+    alert("Gagal mengambil data dari PHP.");
+    displayNoData();
+  });
+}
+
+
+    function displayNoData() {
+      const fields = ["vulnerability", "risk_type", "risk_source", "risk_description", "likelihood", "impact", "risk_score", "category","risk_acceptance", "treatment_option", "iso_27001_control", "mitigation_plan",
+  "action_plan", "responsible_person", "control_status", "monitoring"];
+      fields.forEach(id => {
+        document.getElementById(id).textContent = "-";
+      });
+    }
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+  <header class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-blue-600">Cash-E</h1>
+  </header>
+  <div class="max-w-6xl mx-auto mb-6">
+    <div class="bg-white rounded-xl shadow p-4 text-center">
+      <h2 class="text-lg font-semibold mb-2">Generated Risk ID</h2>
+      <p id="riskIdDisplay" class="text-2xl font-bold text-blue-600">-</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-10">
+    <div class="bg-white rounded-xl shadow p-4">
+      <h2 class="text-lg font-semibold mb-2">Fitur</h2>
+      <select id="fiturA" onchange="updateAssets()" class="w-full border rounded p-2">
+        <option value="">Pilih Fitur</option>
+        <option value="A1">Sign Up</option>
+        <option value="A2">Login</option>
+        <option value="A3">Verification</option>
+        <option value="A4">Top Up</option>
+        <option value="A5">Check Balance</option>
+        <option value="A6">Cash Out</option>
+        <option value="A7">Purchasing</option>
+        <option value="A8">Payment</option>
+        <option value="A9">Transfer</option>
+        <option value="A10">Split Bill</option>
+      </select>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-4">
+      <h2 class="text-lg font-semibold mb-2">Asset</h2>
+      <select id="fiturB" onchange="updateThreats()" class="w-full border rounded p-2">
+        <option value="">Pilih Asset</option>
+      </select>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-4">
+      <h2 class="text-lg font-semibold mb-2">Threat</h2>
+      <select id="fiturC" onchange="updateRiskData()" class="w-full border rounded p-2">
+        <option value="">Pilih Threat</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Vulnerability</h2><p id="vulnerability" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Risk Type</h2><p id="risk_type" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Risk Source</h2><p id="risk_source" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Risk Description</h2><p id="risk_description" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Likelihood</h2><p id="likelihood" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Impact</h2><p id="impact" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Risk Score</h2><p id="risk_score" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Category</h2><p id="category" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Risk Acceptance</h2><p id="risk_acceptance" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Treatment Option</h2><p id="treatment_option" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">ISO 27001 Control</h2><p id="iso_27001_control" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Mitigation Plan</h2><p id="mitigation_plan" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Action Plan</h2><p id="action_plan" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Responsible Person / Job Title</h2><p id="responsible_person" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Control Status</h2><p id="control_status" class="text-gray-700">-</p></div>
+    <div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold mb-2">Monitoring</h2><p id="monitoring" class="text-gray-700">-</p></div>
+
+  </div>
+</body>
+</html>
